@@ -1,0 +1,11 @@
+{
+  "source": "bench_infer32.json",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "valid": true,
+  "X_gpu_img_s": 1966.1911466148802,
+  "batch": 32,
+  "p50_ms": 7.326400000010835,
+  "p95_ms": 7.628359999898748,
+  "T_cold_s": 0.1579881000000114,
+  "time": 1796140040.2946327
+}
