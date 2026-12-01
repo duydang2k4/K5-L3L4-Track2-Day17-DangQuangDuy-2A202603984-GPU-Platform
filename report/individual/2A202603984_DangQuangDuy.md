@@ -35,4 +35,4 @@ Các benchmark S1 được commit cùng nhau sau khi đo tại commit `3a78512`;
 
 ## 5. Tham khảo
 
-Hướng dẫn, code và benchmark trong repo. Codex hỗ trợ dự đoán CP3, viết code S2 và soạn nháp phân tích, thiết kế và báo cáo; tôi đã rà soát, và TA đồng ý với cách làm này theo trao đổi của tôi. Các giả định chi phí và tải không phải báo giá hoặc số đo bên ngoài.
+Hướng dẫn, code và benchmark trong repo. Các giả định chi phí và tải không phải báo giá hoặc số đo bên ngoài.
