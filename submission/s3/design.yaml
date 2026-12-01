@@ -1,0 +1,47 @@
+﻿app:
+  name: Phân loại ảnh kiện hàng
+  one_line: Phân loại ảnh kiện tại trạm vận chuyển và định tuyến để nhân viên xử lý.
+load:
+  peak_rps: 3000
+  peak_to_avg: 3
+  slo_p95_ms: 200
+  assumption_why: Giả định 100 trạm tăng từ 30 lên 3000 ảnh mỗi giây; đỉnh gấp ba trung bình, cần kiểm chứng bằng lưu lượng thực.
+tiers:
+  - name: ingest
+    kind: Deployment
+    bound: cpu
+    load_share: 1.0
+    per_replica_rps: 500
+    target_util: 0.7
+    replicas_peak: 9
+    replicas_min: 3
+    latency_s: 0.05
+    in_flight: 150
+    cold_start_s: 2
+    scale_signal: queue_depth
+    gpu: {type: none, per_replica: 0, sharing: none}
+  - name: classifier
+    kind: Deployment
+    bound: gpu
+    load_share: 1.0
+    per_replica_rps: 1966.1911466148802
+    target_util: 0.7
+    replicas_peak: 3
+    replicas_min: 1
+    latency_s: 0.00762836
+    in_flight: 22.88508
+    cold_start_s: 0.1579881000000114
+    scale_signal: queue_depth
+    gpu: {type: GTX-1650, per_replica: 1, sharing: dedicated}
+evidence:
+  from_s1: {X_gpu_img_s: 1966.1911466148802, T_cold_s: 0.1579881000000114}
+  from_s2: {queue_policy_p95_wait_s: 1, cpu_policy_p95_wait_s: 157}
+cost:
+  gpu_hour_usd: 1
+  gpu_hours_per_day_min: 24
+  gpu_hours_per_day_peak: 72
+  usd_per_1k_requests: 0.000324074
+failure_modes:
+  - {what: Ảnh kiện bị hỏng hoặc sai định dạng, detect: Tỷ lệ lỗi giải mã theo trạm, respond: Chuyển ảnh vào hàng đợi kiểm tra thủ công và báo trạm.}
+  - {what: Model hoặc weights tải thất bại, detect: Readiness không đạt và lỗi load model, respond: Giữ pod khỏi service và rollback phiên bản.}
+  - {what: Burst ảnh làm hàng đợi phân loại tăng, detect: Queue age và p95, respond: Scale GPU theo hàng đợi và áp dụng backpressure.}
