@@ -58,7 +58,19 @@ def policy_queue(obs: Obs, mem: dict) -> int:
       * a burst that lasts less than one cold start
       * scaling down too eagerly, then paying the cold start again
     """
-    raise NotImplementedError("TODO: section 2, stage 6")
+    current = obs.ready + obs.starting
+    elapsed = max(1.0, obs.t - mem.get("last_t", obs.t - DECIDE_EVERY))
+    previous = mem.get("waiting", 0)
+    arrival_estimate = max(0.0, (obs.waiting - previous) / elapsed + obs.running)
+    demand = math.ceil((arrival_estimate + obs.waiting / max(DECIDE_EVERY, obs.cold_s)) / max(obs.capacity, 0.01))
+    demand = max(MIN_WORKERS, min(MAX_WORKERS, demand))
+    mem["last_t"], mem["waiting"] = obs.t, obs.waiting
+    if demand >= current:
+        mem["last_up"] = obs.t
+        return demand
+    if obs.t - mem.get("last_up", 0) < max(30, obs.cold_s):
+        return current
+    return max(demand, current - 1)
 
 
 POLICIES = {"cpu": policy_cpu, "queue": policy_queue}
