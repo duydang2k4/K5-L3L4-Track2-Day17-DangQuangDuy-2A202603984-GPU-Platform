@@ -1,0 +1,4 @@
+﻿n_workers: 8
+w1_route_cost: {threads: 0.9, processes: 3.0, async: 0.9, why: "Python thuần bị GIL giới hạn với threads; processes song song nhưng tốn chi phí khởi tạo; async không tăng tốc tính toán."}
+w2_checksum: {threads: 3.0, processes: 1.5, async: 1.0, why: "Hash trong thư viện C có thể nhả GIL; processes tốn truyền dữ liệu; async không tăng tốc tính toán."}
+w3_remote_call: {threads: 6.0, processes: 3.0, async: 6.0, why: "Thời gian chủ yếu là chờ IO, threads và async chồng lấp được thời gian chờ; processes có thêm chi phí spawn."}
