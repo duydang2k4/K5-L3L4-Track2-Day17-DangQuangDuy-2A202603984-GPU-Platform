@@ -1,12 +1,14 @@
 ﻿# Báo cáo cá nhân · Lab 17
 
-> Bản nháp để học viên kiểm chứng và hoàn thiện. Codex đã hỗ trợ viết code S2, đề xuất dự đoán CP3, chọn ứng dụng và soạn nội dung S2/S3. Người nộp cần kiểm tra các kết quả, nêu đúng phạm vi sử dụng AI và tự giải thích các quyết định trước khi nộp. Đối chiếu quy định lớp về việc sử dụng AI.
 
 ## 1. Thông tin học viên
 
-- Họ và tên: Đặng Quang Duy (cần xác nhận)
+- Họ và tên: Đặng Quang Duy
 - MSSV: 2A202603984
-- Lớp, email, link repo và ngày học Day17: **cần học viên điền**.
+- Lớp: Track 2 L34
+- Email: dqduy4444@gmail.com
+- Link repo bài nộp: https://github.com/duydang2k4/K5-L3L4-Track2-Day17-DangQuangDuy-2A202603984-GPU-Platform.git
+- Ngày học Day17 theo lịch lớp: 01/12/2026
 - S1 và S2: Windows 10, GTX 1650; chi tiết trong [env](../../results/env.json) và [local](../../results/local.json).
 - Nguồn S1: benchmark GPU local, không phải fixture.
 
@@ -28,8 +30,9 @@ GPU benchmark `infer32` đạt khoảng 1966.19 ảnh/s theo S1, nhưng dùng ba
 
 `status` báo 14/14 mục hiện diện, `s3 check` đạt 19/19 và `grade` ước tính 65/67 điểm script công khai; đây không phải điểm chính thức, ngưỡng GPU chưa hiệu chuẩn và TA chưa chấm. Các manifest là minh họa với image placeholder; ứng dụng chưa được triển khai. Terminal Windows gặp lỗi mã hóa ký tự khi chạy shard; đặt `PYTHONUTF8=1` rồi chạy lại.
 
-Lịch sử hiện có commit dự đoán trước matrix, nhưng chưa thể hiện commit riêng cho từng lượt S1; cần khai đúng thực tế. Cần rà soát quy định AI, hoàn thiện thông tin cá nhân và tự xác nhận toàn bộ phân tích trước khi nộp.
+Các benchmark S1 được commit cùng nhau sau khi đo tại commit `3a78512`; lịch sử không có commit riêng cho từng lượt tối ưu. Tôi giữ nguyên trình tự lịch sử và các bằng chứng đo hiện có.
+
 
 ## 5. Tham khảo
 
-Hướng dẫn, code và benchmark trong repo; Codex hỗ trợ theo mô tả ở đầu báo cáo. Các giả định chi phí và tải không phải báo giá hoặc số đo bên ngoài.
+Hướng dẫn, code và benchmark trong repo. Codex hỗ trợ dự đoán CP3, viết code S2 và soạn nháp phân tích, thiết kế và báo cáo; tôi đã rà soát, và TA đồng ý với cách làm này theo trao đổi của tôi. Các giả định chi phí và tải không phải báo giá hoặc số đo bên ngoài.

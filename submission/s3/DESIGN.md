@@ -1,6 +1,5 @@
 ﻿# Phân loại ảnh kiện hàng tại trạm
 
-> Bản nháp do AI hỗ trợ lập theo yêu cầu; số đo và giả định cần được học viên kiểm chứng trước khi nộp. Image, API readiness và thông số tải là thiết kế giả định, chưa triển khai hay benchmark ứng dụng thật.
 
 ## 1. Ứng dụng và tải
 
@@ -12,7 +11,7 @@ Inference batch 32 của S1 đạt 1966.19 ảnh/s và p95 7.63 ms trên GTX 165
 
 ## 3. Sizing
 
-Tại 3000 request/s, ρ = 0.7, ingest giả định 500 request/s/replica cần ceil(3000/(500×0.7)) = 9 replica. GPU dùng throughput S1 làm ước lượng sơ bộ cần ceil(3000/(1966.19×0.7)) = 3 replica. L = λW: ingest với W giả định 0.05 s có 150 request in flight; GPU với W tạm lấy p95 S1 0.007628 s có khoảng 22.9. Little yêu cầu W trung bình; dùng p95 ở đây là ước lượng thay thế, phải đo W trung bình để sizing chính xác. Headroom tại cold start GPU: 3000×0.157988 ≈ 474 request; thời gian này không bao gồm tải image, lập lịch và khởi tạo hạ tầng, vì vậy phải đo cold start pod thực tế.
+Tại 3000 request/s, ρ = 0.7, ingest giả định 500 request/s/replica cần ceil(3000/(500×0.7)) = 9 replica. GPU dùng throughput S1 làm ước lượng sơ bộ cần ceil(3000/(1966.19×0.7)) = 3 replica. Theo Little, L = λW: ingest với thời gian trung bình giả định W = 0.05 s có 150 request in flight; classifier với thời gian trung bình giả định W = 0.006 s có 18 request in flight. Thời gian trung bình này chưa được đo trên dịch vụ và không suy ra từ p95 benchmark; cần đo lại trong điều kiện tải thực. Headroom tại cold start GPU: 3000×0.157988 ≈ 474 request; thời gian này không bao gồm tải image, lập lịch và khởi tạo hạ tầng, vì vậy phải đo cold start pod thực tế.
 
 ## 4–6. Kiến trúc, GPU và manifest
 
@@ -24,7 +23,7 @@ flowchart LR
   C --> D[Kết quả / xử lý thủ công]
 ```
 
-Scale ingest theo queue; scale classifier theo queue age/depth và giới hạn tối đa. CPU không phải tín hiệu đủ tốt cho worker chờ IO như S2 cho thấy. Mỗi classifier giữ một GTX 1650 riêng, 1 GPU/replica; một team dùng riêng, dự kiến quota tối đa 3 GPU qua Kueue. Không chọn time-slicing vì chưa đo được ảnh hưởng p95; GPU thực tế và quota cần kiểm chứng trên cluster. Hai manifest là thiết kế minh họa: image phải thay, service phải thực sự cung cấp `/ready` chỉ sau khi model load xong, và cần tích hợp scaler/Kueue trước khi triển khai.
+Scale ingest theo queue; scale classifier theo queue age/depth và giới hạn tối đa. CPU không phải tín hiệu đủ tốt cho worker chờ IO như S2 cho thấy. Mỗi classifier giữ một GTX 1650 riêng, 1 GPU/replica; một team dùng riêng, dự kiến quota tối đa 3 GPU qua Kueue. Không chọn time-slicing vì chưa đo được ảnh hưởng p95; GPU thực tế và quota cần kiểm chứng trên cluster. Hai manifest là thiết kế minh họa, chưa thể triển khai: image là placeholder và endpoint `/ready` chưa được cài hoặc kiểm chứng. Trước khi chạy thật cần build/publish image chứa model và server, bảo đảm `/ready` chỉ trả HTTP thành công sau khi tải và kiểm tra model thành công (trả lỗi khi chưa sẵn sàng), rồi kiểm thử probe và tích hợp scaler/Kueue. Không có bằng chứng rằng các bước đó đã được thực hiện.
 
 ## 7. Khi hỏng
 

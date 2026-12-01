@@ -1,6 +1,6 @@
 ﻿# S2 — Findings
 
-Dự đoán được ghi ở commit `710e8b2`, trước matrix. Dự đoán được AI đề xuất theo yêu cầu và cần người nộp tự kiểm chứng, giải thích.
+Dự đoán được ghi ở commit `710e8b2`, trước matrix.
 
 | Workload / mode | Dự đoán | Đo (speed-up) |
 |---|---:|---:|

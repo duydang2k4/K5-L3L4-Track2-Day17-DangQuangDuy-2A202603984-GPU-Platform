@@ -28,8 +28,8 @@ tiers:
     target_util: 0.7
     replicas_peak: 3
     replicas_min: 1
-    latency_s: 0.00762836
-    in_flight: 22.88508
+    latency_s: 0.006
+    in_flight: 18
     cold_start_s: 0.1579881000000114
     scale_signal: queue_depth
     gpu: {type: GTX-1650, per_replica: 1, sharing: dedicated}
